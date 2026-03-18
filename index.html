@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lilit's Nail Art Studio | Van Nuys, CA | Nail Artist & Instructor</title>
+<meta name="description" content="Lilit's Nail Art Studio — luxury nail artistry by a licensed nail artist & instructor. Russian manicure, acrylic, gel, nail art, massage, facials. Van Nuys. (747) 247-2533.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Montserrat:ital,wght@0,200;0,300;0,400;0,500;1,200;1,300&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+:root{
+  --black:#06060a;
+  --deep:#0d0d12;
+  --surface:#141418;
+  --surface2:#1c1c22;
+  --chrome:#c8cdd6;
+  --chrome-light:#e8ebf0;
+  --chrome-dim:#8a8f9a;
+  --silver:#d4d8e0;
+  --accent:#a0a8b8;
+  --gold:#9a8a6a;
+  --gold-light:#c4b48a;
+  --text:#e8eaf0;
+  --muted:#6a6e7a;
+  --white:#f8f9fc;
+  --pad:clamp(20px,5vw,72px);
+}
+body{background:var(--black);color:var(--text);font-family:'Montserrat',sans-serif;font-weight:300;overflow-x:hidden;padding-bottom:72px}
+
+/* STICKY BAR */
+.sticky-bar{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:200;background:var(--deep);border-top:1px solid rgba(200,205,214,0.15)}
+.sticky-bar a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:11px 6px;text-decoration:none;color:rgba(255,255,255,0.4);font-size:9px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;border-right:1px solid rgba(255,255,255,0.05);transition:color 0.2s,background 0.2s}
+.sticky-bar a:last-child{border-right:none}
+.sticky-bar a:hover{color:var(--chrome)}
+.sticky-bar a.primary{background:var(--chrome);color:var(--black);font-weight:600}
+.sticky-bar a.primary:hover{background:var(--chrome-light)}
+.bar-icon{font-size:15px;line-height:1}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:clamp(14px,2vw,20px) var(--pad);display:flex;align-items:center;justify-content:space-between;gap:16px;transition:all 0.4s}
+nav.scrolled{background:rgba(6,6,10,0.97);backdrop-filter:blur(16px);border-bottom:1px solid rgba(200,205,214,0.08)}
+.nav-logo{font-family:'Tenor Sans',Georgia,serif;font-size:clamp(14px,2.2vw,18px);color:var(--white);white-space:nowrap;flex-shrink:0;letter-spacing:2px;text-transform:uppercase}
+.nav-links{display:flex;gap:clamp(10px,2vw,32px);list-style:none;align-items:center}
+.nav-hide{display:none}
+.nav-links a{color:rgba(255,255,255,0.4);text-decoration:none;font-size:clamp(9px,1.1vw,10px);letter-spacing:2.5px;text-transform:uppercase;transition:color 0.2s;white-space:nowrap;font-weight:500}
+.nav-links a:hover{color:var(--chrome)!important}
+.nav-book{padding:clamp(7px,1vw,9px) clamp(14px,1.8vw,22px);border:1px solid rgba(200,205,214,0.3);color:var(--chrome)!important;transition:all 0.2s!important;letter-spacing:2px}
+.nav-book:hover{background:var(--chrome)!important;color:var(--black)!important;border-color:var(--chrome)!important}
+
+/* HERO */
+.hero{min-height:100svh;background:var(--black);position:relative;display:flex;align-items:center;overflow:hidden;padding:clamp(100px,14vw,160px) var(--pad) clamp(44px,7vw,80px)}
+/* Dramatic chrome gradient sweep */
+.hero-sweep{position:absolute;top:0;right:0;width:55%;height:100%;background:linear-gradient(135deg,transparent 0%,rgba(200,205,214,0.04) 30%,rgba(200,205,214,0.08) 50%,rgba(200,205,214,0.03) 70%,transparent 100%);pointer-events:none}
+.hero-sweep2{position:absolute;top:0;right:0;width:100%;height:100%;background:radial-gradient(ellipse 60% 80% at 85% 40%,rgba(200,205,214,0.06) 0%,transparent 60%);pointer-events:none}
+/* Grid texture */
+.hero-grid{position:absolute;inset:0;opacity:.03;background-image:linear-gradient(rgba(200,205,214,1) 1px,transparent 1px),linear-gradient(90deg,rgba(200,205,214,1) 1px,transparent 1px);background-size:80px 80px;pointer-events:none}
+/* Big decorative letter */
+.hero-deco{position:absolute;right:-3%;top:50%;transform:translateY(-50%);font-family:'Tenor Sans',Georgia,serif;font-size:clamp(320px,50vw,580px);color:rgba(200,205,214,0.04);line-height:1;pointer-events:none;user-select:none;letter-spacing:-20px}
+
+.hero-inner{position:relative;z-index:1;max-width:640px}
+.hero-tag{display:inline-flex;align-items:center;gap:12px;font-size:clamp(9px,1.2vw,10px);letter-spacing:5px;text-transform:uppercase;color:var(--chrome-dim);margin-bottom:clamp(20px,3vw,32px);animation:up 0.8s ease both 0.1s}
+.hero-tag::before{content:'';width:40px;height:1px;background:var(--chrome-dim)}
+.hero-h1{font-family:'Tenor Sans',Georgia,serif;font-size:clamp(52px,10vw,112px);color:var(--white);line-height:.9;margin-bottom:clamp(8px,1.5vw,16px);animation:up 0.8s ease both 0.2s;letter-spacing:-2px}
+.hero-h1 .line2{display:block;color:var(--chrome);font-style:italic;font-size:.85em}
+.hero-sub{font-size:clamp(10px,1.3vw,11px);letter-spacing:5px;text-transform:uppercase;color:var(--muted);margin-bottom:clamp(20px,3vw,32px);animation:up 0.8s ease both 0.3s;border-top:1px solid rgba(200,205,214,0.1);padding-top:16px;margin-top:8px}
+.hero-p{font-size:clamp(13px,1.7vw,14px);color:rgba(255,255,255,.35);line-height:1.9;max-width:400px;margin-bottom:clamp(28px,4vw,44px);animation:up 0.8s ease both 0.4s}
+.hero-facts{display:flex;flex-wrap:wrap;gap:8px;animation:up 0.8s ease both 0.5s}
+.hero-fact{display:flex;align-items:center;gap:8px;background:rgba(200,205,214,0.05);border:1px solid rgba(200,205,214,0.1);padding:9px 14px;font-size:clamp(11px,1.3vw,12px);color:rgba(255,255,255,.55);letter-spacing:.5px}
+.hero-fact strong{color:var(--chrome);font-weight:400}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* TICKER */
+.ticker{background:var(--surface);border-top:1px solid rgba(200,205,214,0.08);border-bottom:1px solid rgba(200,205,214,0.08);padding:11px 0;overflow:hidden;white-space:nowrap}
+.ticker-track{display:inline-block;animation:ticker 30s linear infinite}
+.ticker-track span{font-size:clamp(8px,1.2vw,9px);letter-spacing:4px;text-transform:uppercase;color:var(--chrome-dim);font-weight:500;margin:0 24px}
+.ticker-track .dot{color:rgba(200,205,214,.2);margin:0 4px}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* QUICK STRIP */
+.quick-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));background:var(--deep);border-bottom:1px solid rgba(200,205,214,0.07)}
+.quick-item{padding:clamp(14px,2.5vw,20px) clamp(16px,2.5vw,22px);border-right:1px solid rgba(200,205,214,0.06);text-decoration:none;color:var(--text);transition:background 0.2s}
+.quick-item:last-child{border-right:none}
+.quick-item:hover{background:var(--surface)}
+.quick-label{font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:6px;font-weight:500}
+.quick-val{font-family:'Tenor Sans',Georgia,serif;font-size:clamp(13px,2.2vw,18px);color:var(--white)}
+.quick-val.accent{color:var(--chrome)}
+
+/* SECTION */
+.section{padding:clamp(48px,7vw,96px) var(--pad)}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:8px;letter-spacing:4px;text-transform:uppercase;color:var(--chrome-dim);margin-bottom:16px;font-weight:500}
+.eyebrow::before{content:'';width:32px;height:1px;background:var(--chrome-dim);flex-shrink:0}
+.section-h2{font-family:'Tenor Sans',Georgia,serif;font-size:clamp(28px,5vw,54px);line-height:1.05;color:var(--white);margin-bottom:clamp(16px,2.5vw,28px);letter-spacing:-1px}
+.section-h2 em{font-style:italic;color:var(--chrome)}
+
+/* ARTIST SECTION */
+.artist-section{background:var(--deep);padding:clamp(48px,7vw,96px) var(--pad)}
+.artist-inner{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(32px,5vw,80px);align-items:center}
+.artist-text p{font-size:clamp(14px,1.8vw,15px);color:rgba(255,255,255,.4);line-height:1.95;margin-bottom:clamp(14px,2vw,20px)}
+.artist-text p strong{font-weight:500;color:var(--chrome-light)}
+.artist-creds{display:flex;flex-direction:column;gap:10px;margin-top:clamp(20px,3vw,32px)}
+.cred{display:flex;align-items:center;gap:12px;padding:12px 16px;border:1px solid rgba(200,205,214,0.08);background:rgba(200,205,214,0.03)}
+.cred-icon{font-size:16px;flex-shrink:0}
+.cred-text{font-size:clamp(12px,1.5vw,13px);color:var(--chrome-dim);letter-spacing:.3px}
+.cred-text strong{color:var(--white);display:block;font-weight:500;margin-bottom:2px}
+/* Visual panel */
+.artist-visual{position:relative}
+.artist-card{background:var(--surface);border:1px solid rgba(200,205,214,0.08);padding:clamp(32px,5vw,52px);position:relative;overflow:hidden}
+.artist-card::before{content:'';position:absolute;top:0;right:0;width:60%;height:100%;background:linear-gradient(135deg,transparent,rgba(200,205,214,0.04))}
+.artist-mono{font-family:'Tenor Sans',Georgia,serif;font-size:clamp(80px,15vw,140px);color:rgba(200,205,214,0.06);line-height:1;letter-spacing:-5px}
+.artist-name-big{font-family:'Tenor Sans',Georgia,serif;font-size:clamp(22px,4vw,36px);color:var(--white);letter-spacing:2px;text-transform:uppercase;margin-top:-8px;position:relative;z-index:1}
+.artist-title{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--chrome-dim);margin-top:8px;margin-bottom:clamp(20px,3vw,32px)}
+.artist-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(200,205,214,0.08)}
+.astat{background:var(--surface);padding:clamp(14px,2vw,20px)}
+.astat-num{font-family:'Tenor Sans',Georgia,serif;font-size:clamp(24px,4vw,36px);color:var(--chrome);line-height:1}
+.astat-label{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:5px}
+
+/* PRICING */
+.pricing-section{background:var(--black);padding:clamp(48px,7vw,96px) var(--pad)}
+.pricing-intro{font-size:clamp(13px,1.7vw,15px);color:var(--muted);line-height:1.85;margin-bottom:clamp(28px,4vw,44px);max-width:480px}
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:rgba(200,205,214,0.06)}
+.price-card{background:var(--black);padding:clamp(20px,3vw,32px);transition:background 0.2s}
+.price-card:hover{background:var(--surface)}
+.price-service{font-family:'Tenor Sans',Georgia,serif;font-size:clamp(16px,2.2vw,20px);color:var(--white);margin-bottom:8px;font-weight:400}
+.price-desc{font-size:clamp(11px,1.4vw,12px);color:var(--muted);line-height:1.7;margin-bottom:14px;letter-spacing:.3px}
+.price-tag{font-family:'Tenor Sans',Georgia,serif;font-size:clamp(18px,2.8vw,24px);color:var(--chrome);font-weight:400}
+.price-duration{font-size:11px;color:var(--muted);letter-spacing:1px;margin-top:4px}
+
+/* SERVICES ACCORDION */
+.services-section{background:var(--surface);padding:clamp(48px,7vw,96px) var(--pad)}
+.services-intro{margin-bottom:clamp(28px,4vw,44px)}
+.services-intro p{font-size:clamp(13px,1.7vw,15px);color:var(--muted);line-height:1.85;margin-bottom:18px}
+.appt-pill{display:inline-flex;align-items:center;gap:7px;padding:8px 16px;background:rgba(200,205,214,0.06);border:1px solid rgba(200,205,214,0.12);font-size:clamp(10px,1.3vw,11px);color:var(--chrome-dim);font-weight:500;letter-spacing:1px;text-transform:uppercase}
+.accordion{border:1px solid rgba(200,205,214,0.08);overflow:hidden}
+.acc-item{border-bottom:1px solid rgba(200,205,214,0.07)}
+.acc-item:last-child{border-bottom:none}
+.acc-trigger{width:100%;background:var(--surface);border:none;cursor:pointer;padding:clamp(14px,2.5vw,18px) clamp(16px,3vw,24px);display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;transition:background 0.2s;font-family:'Montserrat',sans-serif}
+.acc-trigger:hover,.acc-trigger.open{background:var(--surface2)}
+.acc-left{display:flex;align-items:center;gap:clamp(10px,2vw,16px)}
+.acc-icon{font-size:clamp(16px,2.2vw,20px)}
+.acc-name{font-family:'Tenor Sans',Georgia,serif;font-size:clamp(16px,2.2vw,20px);color:var(--white)}
+.acc-arrow{width:22px;height:22px;border:1px solid rgba(200,205,214,0.15);display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--muted);flex-shrink:0;transition:transform 0.3s,background 0.2s}
+.acc-trigger.open .acc-arrow{transform:rotate(180deg);background:var(--chrome);color:var(--black)}
+.acc-body{max-height:0;overflow:hidden;transition:max-height 0.35s ease,padding 0.35s ease;background:var(--deep);padding:0 clamp(16px,3vw,24px)}
+.acc-body.open{max-height:200px;padding:clamp(12px,2vw,16px) clamp(16px,3vw,24px)}
+.acc-desc{font-size:clamp(12px,1.5vw,13px);color:var(--muted);line-height:1.8;margin-bottom:12px;letter-spacing:.3px}
+.acc-tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{padding:3px 10px;background:rgba(200,205,214,0.06);color:var(--chrome-dim);font-size:10px;font-weight:500;letter-spacing:1px;text-transform:uppercase}
+
+/* REVIEWS */
+.review-section{background:var(--deep);padding:clamp(48px,7vw,80px) var(--pad)}
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:rgba(200,205,214,0.06);margin-top:clamp(28px,4vw,40px)}
+.review-card{background:var(--deep);padding:clamp(20px,3vw,28px);transition:background 0.2s}
+.review-card:hover{background:var(--surface)}
+.review-stars{color:var(--gold-light);font-size:12px;letter-spacing:2px;margin-bottom:10px}
+.review-text{font-size:clamp(13px,1.6vw,14px);color:rgba(255,255,255,.45);line-height:1.85;font-style:italic;margin-bottom:12px}
+.review-author{font-size:9px;color:var(--muted);letter-spacing:2px;text-transform:uppercase}
+
+/* HOURS */
+.hours-section{background:var(--black);padding:clamp(48px,7vw,96px) var(--pad)}
+.hours-inner{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:clamp(28px,5vw,72px);margin-top:clamp(24px,4vw,40px);align-items:start}
+.hours-table{width:100%;border-collapse:collapse}
+.hours-table tr{border-bottom:1px solid rgba(200,205,214,0.06)}
+.hours-table tr:last-child{border-bottom:none}
+.hours-table td{padding:clamp(10px,1.5vw,13px) 0;font-size:clamp(12px,1.5vw,13px)}
+.hours-table .day{color:var(--muted);letter-spacing:.5px}
+.hours-table .time{color:var(--chrome-dim);text-align:right;font-weight:400}
+.hours-table .closed{color:rgba(255,255,255,.15);text-align:right}
+.hours-table tr.today .day{color:var(--white);font-weight:500}
+.hours-table tr.today .time{color:var(--chrome);font-weight:500}
+.contact-stack{display:flex;flex-direction:column;gap:clamp(10px,1.5vw,12px)}
+.contact-tile{background:var(--surface);border:1px solid rgba(200,205,214,0.07);padding:clamp(16px,2.5vw,22px);transition:border-color 0.2s}
+.contact-tile:hover{border-color:rgba(200,205,214,0.18)}
+.contact-tile-label{font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.contact-tile-val{font-family:'Tenor Sans',Georgia,serif;font-size:clamp(18px,3vw,24px);color:var(--white);text-decoration:none;display:block;transition:color 0.2s}
+.contact-tile-val:hover{color:var(--chrome)}
+.contact-tile-sub{font-size:clamp(11px,1.4vw,12px);color:var(--muted);margin-top:4px;line-height:1.5;letter-spacing:.3px}
+.dir-btn{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:8px 16px;background:rgba(200,205,214,0.06);border:1px solid rgba(200,205,214,0.12);color:var(--chrome-dim);font-size:11px;font-weight:500;text-decoration:none;letter-spacing:1px;text-transform:uppercase;transition:all 0.2s}
+.dir-btn:hover{background:var(--chrome);color:var(--black);border-color:var(--chrome)}
+
+/* BOOKING */
+.booking-section{background:var(--surface);padding:clamp(48px,7vw,96px) var(--pad);border-top:1px solid rgba(200,205,214,0.07)}
+.booking-inner{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(32px,5vw,80px);align-items:center}
+.booking-intro{font-size:clamp(13px,1.7vw,14px);color:var(--muted);line-height:1.9;margin-top:14px;letter-spacing:.3px}
+.booking-form{background:var(--deep);border:1px solid rgba(200,205,214,0.08);padding:clamp(24px,4vw,40px)}
+.form-title{font-family:'Tenor Sans',Georgia,serif;font-size:clamp(20px,3vw,28px);color:var(--white);margin-bottom:clamp(20px,3vw,28px);letter-spacing:-1px}
+.form-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.form-group{margin-bottom:14px}
+.form-group label{display:block;font-size:8px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);margin-bottom:8px;font-weight:500}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:11px 13px;background:var(--surface);border:1px solid rgba(200,205,214,0.1);color:var(--text);font-family:'Montserrat',sans-serif;font-size:clamp(12px,1.5vw,13px);font-weight:300;outline:none;transition:border-color 0.2s;appearance:none;-webkit-appearance:none}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--chrome)}
+.form-group input::placeholder,.form-group textarea::placeholder{color:var(--muted)}
+.form-group textarea{min-height:68px;resize:vertical}
+.form-submit{width:100%;padding:clamp(13px,2vw,16px);background:var(--chrome);color:var(--black);border:none;font-family:'Montserrat',sans-serif;font-size:clamp(11px,1.4vw,12px);font-weight:600;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:background 0.2s;margin-top:4px}
+.form-submit:hover{background:var(--chrome-light)}
+
+/* FOOTER */
+footer{background:var(--deep);padding:clamp(36px,5vw,56px) var(--pad) clamp(20px,3vw,28px);border-top:1px solid rgba(200,205,214,0.07)}
+.footer-logo{font-family:'Tenor Sans',Georgia,serif;font-size:clamp(18px,3vw,24px);color:var(--white);margin-bottom:10px;letter-spacing:2px;text-transform:uppercase}
+.footer-tagline{font-size:clamp(11px,1.4vw,12px);color:var(--muted);line-height:1.8;margin-bottom:14px;max-width:380px;letter-spacing:.5px}
+.footer-phone{font-family:'Tenor Sans',Georgia,serif;font-size:clamp(18px,3vw,22px);color:var(--chrome);text-decoration:none;display:block;margin-bottom:clamp(24px,4vw,36px);transition:color 0.2s}
+.footer-phone:hover{color:var(--white)}
+.footer-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:clamp(20px,3vw,40px);padding-bottom:clamp(20px,3vw,28px);border-bottom:1px solid rgba(255,255,255,.05);margin-bottom:clamp(16px,2vw,20px)}
+.footer-col h4{font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:12px;font-weight:500}
+.footer-col ul{list-style:none}
+.footer-col ul li{font-size:clamp(11px,1.4vw,12px);color:rgba(255,255,255,.28);margin-bottom:8px;line-height:1.5;letter-spacing:.3px}
+.footer-bottom{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
+.footer-bottom p{font-size:10px;color:rgba(255,255,255,.12);letter-spacing:.5px}
+.footer-seo{font-size:9px;color:rgba(255,255,255,.07)}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(12px);transition:opacity 0.6s ease,transform 0.6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media(min-width:640px){
+  body{padding-bottom:0}
+  .sticky-bar{display:none}
+  .nav-hide{display:block}
+}
+</style>
+</head>
+<body>
+
+<!-- STICKY BAR -->
+<div class="sticky-bar">
+  <a href="tel:7472472533" class="primary"><span class="bar-icon">📞</span>Call</a>
+  <a href="sms:7472472533"><span class="bar-icon">💬</span>Text</a>
+  <a href="https://www.google.com/maps/search/Lilit+Nail+Art+Studio+13762+Victory+Blvd+Van+Nuys" target="_blank"><span class="bar-icon">📍</span>Directions</a>
+  <a href="#booking"><span class="bar-icon">📅</span>Book</a>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">Lilit's Nail Art Studio</div>
+  <ul class="nav-links">
+    <li class="nav-hide"><a href="#artist">Artist</a></li>
+    <li class="nav-hide"><a href="#services">Services</a></li>
+    <li class="nav-hide"><a href="#hours">Hours</a></li>
+    <li><a href="#booking" class="nav-book">Book Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-sweep"></div>
+  <div class="hero-sweep2"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-deco">L</div>
+  <div class="hero-inner">
+    <div class="hero-tag">Victory Blvd · Van Nuys · By Appointment</div>
+    <h1 class="hero-h1">Nail<span class="line2">Artistry.</span></h1>
+    <div class="hero-sub">Licensed Artist & Instructor · Van Nuys, CA</div>
+    <p class="hero-p">Nails are more than beauty — they're a reflection of your personality, mood, and confidence. Lilit brings precision, artistry, and a designer's eye to every set.</p>
+    <div class="hero-facts">
+      <div class="hero-fact"><strong>Artist</strong> & Instructor</div>
+      <div class="hero-fact"><strong>4.5 ★</strong> Google</div>
+      <div class="hero-fact"><strong>📞</strong> (747) 247-2533</div>
+      <div class="hero-fact"><strong>Appt Only</strong> · Tue–Sun</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span>Russian Manicure</span><span class="dot">✦</span><span>Acrylic Full Set</span><span class="dot">✦</span><span>Gel Manicure</span><span class="dot">✦</span><span>Nail Art</span><span class="dot">✦</span><span>Chrome Nails</span><span class="dot">✦</span><span>Lash Lift</span><span class="dot">✦</span><span>Facial</span><span class="dot">✦</span><span>Massage</span><span class="dot">✦</span><span>Nail Training</span><span class="dot">✦</span><span>By Appointment</span><span class="dot">✦</span><span>Russian Manicure</span><span class="dot">✦</span><span>Acrylic Full Set</span><span class="dot">✦</span><span>Gel Manicure</span><span class="dot">✦</span><span class="dot">✦</span><span>Nail Art</span><span class="dot">✦</span><span>Chrome Nails</span><span class="dot">✦</span><span>Lash Lift</span><span class="dot">✦</span><span>Facial</span><span class="dot">✦</span><span>Massage</span><span class="dot">✦</span><span>Nail Training</span><span class="dot">✦</span><span>By Appointment</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- QUICK STRIP -->
+<div class="quick-strip reveal">
+  <a href="tel:7472472533" class="quick-item">
+    <div class="quick-label">Call / Text</div>
+    <div class="quick-val accent">(747) 247-2533</div>
+  </a>
+  <div class="quick-item">
+    <div class="quick-label">Today's Hours</div>
+    <div class="quick-val" id="hours-today">9am – 7pm</div>
+  </div>
+  <div class="quick-item">
+    <div class="quick-label">Location</div>
+    <div class="quick-val">Victory Blvd, Van Nuys</div>
+  </div>
+  <div class="quick-item">
+    <div class="quick-label">Booking</div>
+    <div class="quick-val accent">By Appointment</div>
+  </div>
+</div>
+
+<!-- ARTIST -->
+<section class="artist-section reveal" id="artist">
+  <div class="artist-inner">
+    <div class="artist-text">
+      <div class="eyebrow">The Artist</div>
+      <h2 class="section-h2">Lilit —<br><em>not just a tech.</em></h2>
+      <p>Most nail salons have technicians. Lilit's has an <strong>artist</strong>. As both a practicing nail artist and a licensed instructor, Lilit brings a level of precision and creativity to her work that comes from years of teaching others to master the craft.</p>
+      <p>Her specialty is the <strong>Russian technique</strong> — a dry, e-file method that creates an immaculate finish and results that last significantly longer than traditional nail services. Every set is designed around the client, not a template.</p>
+      <div class="artist-creds">
+        <div class="cred">
+          <div class="cred-icon">🎓</div>
+          <div class="cred-text"><strong>Licensed Nail Artist & Instructor</strong>Teaches professional nail training courses</div>
+        </div>
+        <div class="cred">
+          <div class="cred-icon">💎</div>
+          <div class="cred-text"><strong>Russian Technique Specialist</strong>Acrylic, gel, chrome, and avant-garde nail art</div>
+        </div>
+        <div class="cred">
+          <div class="cred-icon">🧖</div>
+          <div class="cred-text"><strong>Full Beauty Studio</strong>Massage, facials, lash lift, cryotherapy & more</div>
+        </div>
+      </div>
+    </div>
+    <div class="artist-visual">
+      <div class="artist-card">
+        <div class="artist-mono">L</div>
+        <div class="artist-name-big">Lilit</div>
+        <div class="artist-title">Nail Artist · Instructor · Van Nuys CA</div>
+        <div class="artist-stats">
+          <div class="astat">
+            <div class="astat-num">4.5★</div>
+            <div class="astat-label">Google Rating</div>
+          </div>
+          <div class="astat">
+            <div class="astat-num">15+</div>
+            <div class="astat-label">Google Reviews</div>
+          </div>
+          <div class="astat">
+            <div class="astat-num">Appt</div>
+            <div class="astat-label">By Appointment</div>
+          </div>
+          <div class="astat">
+            <div class="astat-num">Tue–Sun</div>
+            <div class="astat-label">Open 6 Days</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-section reveal">
+  <div class="eyebrow">Pricing</div>
+  <h2 class="section-h2">Signature<br><em>services.</em></h2>
+  <p class="pricing-intro">Transparent pricing for every service. Quality products, expert technique, no shortcuts.</p>
+  <div class="pricing-grid">
+    <div class="price-card">
+      <div class="price-service">Gel Russian Manicure</div>
+      <div class="price-desc">Dry technique, e-file precision, gel color or French</div>
+      <div class="price-tag">$80</div>
+      <div class="price-duration">1 hr 15 min</div>
+    </div>
+    <div class="price-card">
+      <div class="price-service">Acrylic Full Set (Russian Style)</div>
+      <div class="price-desc">Custom shape and length with Russian-style finish</div>
+      <div class="price-tag">$125</div>
+      <div class="price-duration">2 hrs</div>
+    </div>
+    <div class="price-card">
+      <div class="price-service">Gel Pedicure (Russian Style)</div>
+      <div class="price-desc">Russian technique applied to pedicure</div>
+      <div class="price-tag">From $100</div>
+      <div class="price-duration">1 hr 15 min</div>
+    </div>
+    <div class="price-card">
+      <div class="price-service">Acrylic Removal</div>
+      <div class="price-desc">Safe removal with nail health in mind</div>
+      <div class="price-tag">$15</div>
+      <div class="price-duration">15 min</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section reveal" id="services">
+  <div class="services-intro">
+    <div class="eyebrow">Full Service Menu</div>
+    <h2 class="section-h2">More than<br><em>just nails.</em></h2>
+    <p>Lilit's is a full beauty studio — nails, skin, lashes, massage, and training. Everything offered with the same artistry and attention to detail.</p>
+    <div class="appt-pill">📅 By Appointment Only · (747) 247-2533</div>
+  </div>
+  <div class="accordion">
+    <div class="acc-item">
+      <button class="acc-trigger" onclick="toggleAcc(this)">
+        <div class="acc-left"><span class="acc-icon">💅</span><span class="acc-name">Nail Services</span></div>
+        <span class="acc-arrow">▾</span>
+      </button>
+      <div class="acc-body">
+        <div class="acc-desc">Russian manicure and pedicure, acrylic full sets and fills, gel manicure, nail art, chrome, ombre, nail polish change, and removal.</div>
+        <div class="acc-tags"><span class="tag">Russian Mani</span><span class="tag">Acrylic</span><span class="tag">Gel</span><span class="tag">Nail Art</span><span class="tag">Chrome</span></div>
+      </div>
+    </div>
+    <div class="acc-item">
+      <button class="acc-trigger" onclick="toggleAcc(this)">
+        <div class="acc-left"><span class="acc-icon">💆</span><span class="acc-name">Massage</span></div>
+        <span class="acc-arrow">▾</span>
+      </button>
+      <div class="acc-body">
+        <div class="acc-desc">Thai & Swedish combo massages with optional hot stones. 45-minute, 60-minute, and 90-minute sessions. Full body and lymphatic drainage available.</div>
+        <div class="acc-tags"><span class="tag">Thai & Swedish</span><span class="tag">Hot Stones</span><span class="tag">Lymphatic</span><span class="tag">Sculpting</span></div>
+      </div>
+    </div>
+    <div class="acc-item">
+      <button class="acc-trigger" onclick="toggleAcc(this)">
+        <div class="acc-left"><span class="acc-icon">✨</span><span class="acc-name">Skin & Facials</span></div>
+        <span class="acc-arrow">▾</span>
+      </button>
+      <div class="acc-body">
+        <div class="acc-desc">Facial treatments including hydrodermabrasion, red/blue light therapy, cryotherapy for face and body, buccal massage, and sculpting face massage.</div>
+        <div class="acc-tags"><span class="tag">Hydrodermabrasion</span><span class="tag">Cryotherapy</span><span class="tag">Light Therapy</span></div>
+      </div>
+    </div>
+    <div class="acc-item">
+      <button class="acc-trigger" onclick="toggleAcc(this)">
+        <div class="acc-left"><span class="acc-icon">👁️</span><span class="acc-name">Lash Services</span></div>
+        <span class="acc-arrow">▾</span>
+      </button>
+      <div class="acc-body">
+        <div class="acc-desc">Lash lift, lash tinting, and HelloFace lash treatments. Natural enhancement with professional results.</div>
+        <div class="acc-tags"><span class="tag">Lash Lift</span><span class="tag">Lash Tinting</span><span class="tag">HelloFace</span></div>
+      </div>
+    </div>
+    <div class="acc-item">
+      <button class="acc-trigger" onclick="toggleAcc(this)">
+        <div class="acc-left"><span class="acc-icon">👰</span><span class="acc-name">Bridal & Special Events</span></div>
+        <span class="acc-arrow">▾</span>
+      </button>
+      <div class="acc-body">
+        <div class="acc-desc">Bridal makeup, special event services, and full packages for your most important days. Book early for availability.</div>
+        <div class="acc-tags"><span class="tag">Bridal Makeup</span><span class="tag">Special Events</span><span class="tag">Packages</span></div>
+      </div>
+    </div>
+    <div class="acc-item">
+      <button class="acc-trigger" onclick="toggleAcc(this)">
+        <div class="acc-left"><span class="acc-icon">🎓</span><span class="acc-name">Nail Training Courses</span></div>
+        <span class="acc-arrow">▾</span>
+      </button>
+      <div class="acc-body">
+        <div class="acc-desc">Learn from a licensed nail artist and instructor. Lilit offers hands-on nail training courses covering technique, tools, product knowledge, and industry skills.</div>
+        <div class="acc-tags"><span class="tag">One-on-One Training</span><span class="tag">Russian Technique</span><span class="tag">Certification</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="review-section reveal">
+  <div class="eyebrow">Client Reviews</div>
+  <h2 class="section-h2">The work<br><em>speaks.</em></h2>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"Lilit always does the best and most detailed nails. She does a great job and knows how to do nails excellently and very, very clean."</div>
+      <div class="review-author">— Google Review · Van Nuys</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"I have never ever gotten a manicure this clean and this beautiful at any salon I've ever been to. The salon was so tastefully designed — every detail was beautiful and girly."</div>
+      <div class="review-author">— Google Review · Van Nuys</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"Come as you are, leave with nails you'll love — and knowledge you can grow from. That's exactly what I experienced here. Lilit is more than a nail tech, she's an artist."</div>
+      <div class="review-author">— Fresha Review · Van Nuys</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOURS -->
+<section class="hours-section reveal" id="hours">
+  <div class="eyebrow">Hours & Location</div>
+  <h2 class="section-h2">Book your<br><em>appointment.</em></h2>
+  <div class="hours-inner">
+    <table class="hours-table">
+      <tr><td class="day">Monday</td><td class="closed">Closed</td></tr>
+      <tr><td class="day">Tuesday</td><td class="time">9:00 AM – 7:00 PM</td></tr>
+      <tr><td class="day">Wednesday</td><td class="time">9:00 AM – 7:00 PM</td></tr>
+      <tr><td class="day">Thursday</td><td class="time">9:00 AM – 7:00 PM</td></tr>
+      <tr><td class="day">Friday</td><td class="time">9:00 AM – 7:00 PM</td></tr>
+      <tr><td class="day">Saturday</td><td class="time">9:00 AM – 7:00 PM</td></tr>
+      <tr><td class="day">Sunday</td><td class="time">9:00 AM – 7:00 PM</td></tr>
+    </table>
+    <div class="contact-stack">
+      <div class="contact-tile">
+        <div class="contact-tile-label">Phone / Text</div>
+        <a href="tel:7472472533" class="contact-tile-val">(747) 247-2533</a>
+        <div class="contact-tile-sub">Call or text to book · Zelle accepted</div>
+      </div>
+      <div class="contact-tile">
+        <div class="contact-tile-label">Address</div>
+        <div class="contact-tile-val" style="font-size:clamp(15px,2.3vw,19px);cursor:default">13762 Victory Blvd</div>
+        <div class="contact-tile-sub">Van Nuys, CA 91401 · Inside Pasco Plaza · Inside Le Beauty By K</div>
+        <a href="https://www.google.com/maps/search/Lilit+Nail+Art+Studio+13762+Victory+Blvd+Van+Nuys" target="_blank" class="dir-btn">📍 Get Directions</a>
+      </div>
+      <div class="contact-tile">
+        <div class="contact-tile-label">Payment</div>
+        <div class="contact-tile-val" style="font-size:clamp(14px,2vw,18px);cursor:default">Cash · Zelle</div>
+        <div class="contact-tile-sub">Tipping optional · By appointment only</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking-section reveal" id="booking">
+  <div class="booking-inner">
+    <div>
+      <div class="eyebrow">Book Your Session</div>
+      <h2 class="section-h2">Ready for<br><em>artistry?</em></h2>
+      <p class="booking-intro">Lilit's studio is appointment-only — book ahead to secure your preferred time. Text or call (747) 247-2533 for fastest response.</p>
+    </div>
+    <div class="booking-form">
+      <div class="form-title">Request Appointment</div>
+      <div class="form-row">
+        <div class="form-group"><label>Your Name</label><input type="text" placeholder="First name"></div>
+        <div class="form-group"><label>Phone / Text</label><input type="tel" placeholder="(747) 000-0000"></div>
+      </div>
+      <div class="form-group">
+        <label>Service</label>
+        <select>
+          <option>Gel Russian Manicure — $80</option>
+          <option>Acrylic Full Set Russian Style — $125</option>
+          <option>Gel Pedicure Russian Style — from $100</option>
+          <option>Acrylic Removal — $15</option>
+          <option>Nail Art / Custom Design</option>
+          <option>Massage (45, 60, or 90 min)</option>
+          <option>Facial / Hydrodermabrasion</option>
+          <option>Lash Lift or Tinting</option>
+          <option>Bridal / Special Event</option>
+          <option>Nail Training Course</option>
+          <option>Not sure yet — let's talk</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Date</label><input type="date"></div>
+        <div class="form-group">
+          <label>Time</label>
+          <select>
+            <option>Morning (9am–12pm)</option>
+            <option>Afternoon (12pm–4pm)</option>
+            <option>Evening (4pm–7pm)</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group"><label>Design Inspo / Notes</label><textarea placeholder="Describe your design, share an inspo photo concept, or any requests..."></textarea></div>
+      <button class="form-submit">Request Appointment →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Lilit's Nail Art Studio</div>
+  <div class="footer-tagline">"Come as you are, leave with nails you'll love — and knowledge you can grow from." Van Nuys, CA.</div>
+  <a href="tel:7472472533" class="footer-phone">(747) 247-2533</a>
+  <div class="footer-cols">
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li>Russian Manicure & Pedicure</li>
+        <li>Acrylic & Gel Nails</li>
+        <li>Nail Art & Chrome</li>
+        <li>Massage & Facials</li>
+        <li>Lash Lift & Tinting</li>
+        <li>Nail Training Courses</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Visit</h4>
+      <ul>
+        <li>13762 Victory Blvd<br>Van Nuys, CA 91401</li>
+        <li>Inside Pasco Plaza</li>
+        <li>Tue–Sun: 9am–7pm</li>
+        <li>Monday: Closed</li>
+        <li>By Appointment Only</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Lilit's Nail Art Studio · Van Nuys, CA 91401</p>
+    <p class="footer-seo">lilit nail art studio van nuys · russian manicure van nuys · nail artist van nuys · nail training van nuys</p>
+  </div>
+</footer>
+
+<script>
+window.addEventListener('scroll',()=>{document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>50)});
+const obs=new IntersectionObserver((e)=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('visible');obs.unobserve(x.target)}})},{threshold:0.06});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+const days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const hmap={Monday:'Closed',Tuesday:'9am – 7pm',Wednesday:'9am – 7pm',Thursday:'9am – 7pm',Friday:'9am – 7pm',Saturday:'9am – 7pm',Sunday:'9am – 7pm'};
+const today=days[new Date().getDay()];
+const el=document.getElementById('hours-today');
+if(el)el.textContent=hmap[today]||'—';
+document.querySelectorAll('.hours-table tr').forEach(row=>{if(row.querySelector('.day')?.textContent.trim()===today)row.classList.add('today')});
+function toggleAcc(btn){const body=btn.nextElementSibling;const isOpen=btn.classList.contains('open');document.querySelectorAll('.acc-trigger').forEach(b=>{b.classList.remove('open');b.nextElementSibling.classList.remove('open')});if(!isOpen){btn.classList.add('open');body.classList.add('open')}}
+</script>
+</body>
+</html>
